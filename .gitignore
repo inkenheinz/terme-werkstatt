@@ -1,0 +1,10 @@
+# Nur lokal – kommt nicht auf GitHub (nur die Website wird veröffentlicht)
+CLAUDE.md
+inhalte/
+tests.html
+teststand.html
+teststand/
+serve.ps1
+serve-wlan.ps1
+Werkstatt starten.bat
+.claude/

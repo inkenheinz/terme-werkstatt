@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Terme-Werkstatt – Lehrkraft</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .inhalt.breit { max-width: 1400px; }
+    #codes { min-height: 140px; }
+    .lk-rahmen { overflow-x: auto; }
+    .lk-tabelle { border-collapse: collapse; font-size: 0.9rem; background: #fff; }
+    .lk-tabelle th, .lk-tabelle td { border: 1px solid var(--rand); padding: 6px 8px; text-align: center; vertical-align: middle; }
+    .lk-tabelle thead th { background: var(--chip-2); font-size: 0.8rem; line-height: 1.25; }
+    .lk-tabelle .lk-name { text-align: left; white-space: nowrap; background: #fff; }
+    .lk-tabelle td.lk-gesperrt { background: var(--chip); }
+    .lk-note { font-weight: 700; font-size: 1.05rem; }
+    .lk-check { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; }
+    .lk-check input { width: 20px; height: 20px; }
+    .lk-tabelle select, .lk-zahl { font: inherit; padding: 4px; border: 1px solid var(--rand); border-radius: 6px; }
+    .lk-zahl { width: 56px; }
+    .lk-module { display: flex; flex-wrap: wrap; gap: 4px; width: 186px; }   /* 2 Reihen à 5 Module */
+    .lk-modul {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 34px; height: 26px; padding: 0 4px; border-radius: 6px;
+      font-size: 0.75rem; font-weight: 700; border: 1px solid transparent;
+    }
+    .lk-offen { background: #f1f5f9; color: #94a3b8; border-color: #e2e8f0; }
+    .lk-arbeit { background: #d97706; color: #fff; }
+    .lk-fertig { background: #5FAB14; color: #fff; }
+    .lk-legende { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 10px; font-size: 0.85rem; color: var(--gedaempft-dunkel); }
+    .lk-legende-tipp { margin-left: auto; }
+    .lk-tabelle tbody tr:hover > td, .lk-tabelle tbody tr:hover > th { background: var(--akzent-hell); }
+    .lk-tabelle .lk-links { text-align: left; }
+    .lk-tabelle td.lk-bereit { color: var(--richtig); font-weight: 700; }
+    .lk-name-knopf {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 2px 4px; margin: -2px -4px;
+      border: 0; background: none; font: inherit; font-weight: 700; color: var(--akzent); cursor: pointer; border-radius: 6px; text-align: left;
+    }
+    .lk-name-knopf:hover { color: var(--akzent-hover); text-decoration: underline; }
+    .lk-name-knopf:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+    .lk-pfeil { display: inline-block; width: 1em; color: var(--gedaempft-dunkel); }
+    .lk-aufgeklappt > th, .lk-aufgeklappt > td { border-bottom-color: transparent; }
+    .lk-tabelle tr.lk-detail > td { background: var(--chip); padding: 8px 12px 12px; text-align: left; }
+    .lk-tabelle tr.lk-detail:hover > td { background: var(--chip); }
+    .lk-tabelle.lk-klein { font-size: 0.8rem; }
+    .lk-tabelle.lk-klein th, .lk-tabelle.lk-klein td { padding: 3px 8px; min-width: 34px; }
+    .lk-hotspots td:not(.lk-links) { font-variant-numeric: tabular-nums; }
+    .lk-hotspots td.lk-links { min-width: 220px; }
+  </style>
+</head>
+<body>
+  <header class="seitenkopf">
+    <span class="logo">Terme-Werkstatt</span>
+    <span class="gedaempft klein">Lehrkraft-Ansicht</span>
+  </header>
+
+  <p id="speicher-warnung" class="warnung" hidden>Die Daten können in diesem Browser nicht gespeichert werden. Exportiere die CSV, bevor du die Seite schließt.</p>
+
+  <main class="inhalt breit">
+    <section class="karte">
+      <h2>Codes einlesen</h2>
+      <p>Füge hier beliebigen Text mit Fortschritts-Codes ein, z. B. die Antwortspalte der itslearning-Umfrage „Fortschritts-Code“ (aus Excel kopiert). Die Codes werden im Text gesucht; je Name und Gerät gilt der neueste.</p>
+      <textarea id="codes" class="code-feld" placeholder="TW2-…"></textarea>
+      <div class="knopf-leiste">
+        <button type="button" id="einlesen" class="knopf primaer">Codes einlesen</button>
+      </div>
+      <p id="einlese-meldung" class="meldung hinweis"></p>
+    </section>
+
+    <section class="karte">
+      <h2>Übersicht <span id="anzahl" class="gedaempft"></span></h2>
+      <div id="tabelle" class="lk-rahmen"></div>
+      <div class="knopf-leiste">
+        <button type="button" id="csv" class="knopf primaer">CSV exportieren</button>
+        <button type="button" id="alles-loeschen" class="knopf sekundaer">Alle Daten löschen</button>
+      </div>
+      <p class="gedaempft klein">Alle Eingaben werden nur in diesem Browser gespeichert.</p>
+    </section>
+
+    <section class="karte">
+      <h2>Fehler-Hotspots</h2>
+      <p class="gedaempft klein">Die 10 Aufgaben mit den meisten Fehlversuchen, zusammengezählt über alle eingelesenen Codes.</p>
+      <div id="hotspots" class="lk-rahmen"></div>
+    </section>
+  </main>
+
+  <footer class="fusszeile"><!-- Info-Knopf aus js/info.js --></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/term-parser.js"></script>
+  <script src="data/m0.js"></script>
+  <script src="data/m1.js"></script>
+  <script src="data/m2.js"></script>
+  <script src="data/m3.js"></script>
+  <script src="data/m4.js"></script>
+  <script src="data/m5.js"></script>
+  <script src="data/m6.js"></script>
+  <script src="data/m7.js"></script>
+  <script src="data/m8.js"></script>
+  <script src="data/m9.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auswertung.js"></script>
+  <script src="js/lehrkraft.js"></script>
+  <script src="js/info.js"></script>
+</body>
+</html>

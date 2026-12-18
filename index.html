@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Terme-Werkstatt">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Terme-Werkstatt</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="seitenkopf">
+    <a href="#karte" class="logo">Terme-Werkstatt</a>
+    <span class="gedaempft klein">Klasse 8</span>
+    <div id="xp-kopf" class="xp-kopf" aria-label="Deine XP nach Stufen" hidden></div>
+  </header>
+
+  <p id="speicher-warnung" class="warnung" hidden>Dein Stand kann in diesem Browser nicht gespeichert werden (z. B. privates Surfen). Erstelle regelmäßig deinen Code.</p>
+
+  <main id="haupt" class="inhalt">
+    <noscript>Bitte JavaScript aktivieren.</noscript>
+  </main>
+
+  <div id="wissen" class="overlay" hidden>
+    <div class="overlay-fenster" role="dialog" aria-modal="true" aria-labelledby="wissen-titel">
+      <div class="overlay-kopf">
+        <h2 id="wissen-titel" class="wissen-titel">Wissensspeicher</h2>
+        <button type="button" class="knopf sekundaer wissen-schliessen">Schließen</button>
+      </div>
+      <div class="wissen-inhalt"></div>
+    </div>
+  </div>
+
+  <footer class="fusszeile"><!-- Info-Knopf aus js/info.js --></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/term-parser.js"></script>
+  <script src="data/m0.js"></script>
+  <script src="data/m1.js"></script>
+  <script src="data/m2.js"></script>
+  <script src="data/m3.js"></script>
+  <script src="data/m4.js"></script>
+  <script src="data/m5.js"></script>
+  <script src="data/m6.js"></script>
+  <script src="data/m7.js"></script>
+  <script src="data/m8.js"></script>
+  <script src="data/m9.js"></script>
+  <script src="js/keyboard.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auswertung.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/info.js"></script>
+</body>
+</html>
